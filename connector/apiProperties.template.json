@@ -1,0 +1,42 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "token": {
+        "type": "oAuthSetting",
+        "oAuthSettings": {
+          "clientId": "REPLACE_WITH_ENTRA_CLIENT_ID",
+          "identityProvider": "oauth2pkce",
+          "scopes": [
+            "https://api.powerplatform.com/copilotstudio-mcp/MCS.InvokeAsMCP offline_access"
+          ],
+          "redirectMode": "GlobalPerConnector",
+          "customParameters": {
+            "grantType": {
+              "value": "code"
+            },
+            "AuthorizationUrl": {
+              "value": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/oauth2/v2.0/authorize"
+            },
+            "TokenUrl": {
+              "value": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/oauth2/v2.0/token"
+            },
+            "RefreshUrl": {
+              "value": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/oauth2/v2.0/token"
+            }
+          }
+        },
+        "uiDefinition": {
+          "displayName": "OAuth Connection",
+          "description": "Delegated connection used by the signed-in app user.",
+          "constraints": {
+            "required": "true",
+            "hidden": false
+          }
+        }
+      }
+    },
+    "capabilities": [],
+    "policyTemplateInstances": []
+  }
+}
+

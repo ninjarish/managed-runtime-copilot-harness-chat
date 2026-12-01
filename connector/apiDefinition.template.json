@@ -1,0 +1,103 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Copilot Harness Agent",
+    "description": "Expose a Copilot Studio harness agent as a stateless MCP server.",
+    "version": "1.0.0"
+  },
+  "host": "api.powerplatform.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/copilotstudio-mcp/tenants/REPLACE_WITH_TENANT_ID/environments/REPLACE_WITH_ENVIRONMENT_ID/agents/REPLACE_WITH_AGENT_SCHEMA_NAME": {
+      "post": {
+        "operationId": "InvokeServer",
+        "summary": "Invoke Copilot harness MCP server",
+        "description": "Send one JSON-RPC request or notification to the stateless MCP endpoint.",
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "default": "application/json, text/event-stream",
+            "x-ms-visibility": "internal"
+          },
+          {
+            "name": "MCP-Protocol-Version",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "default": "2025-06-18",
+            "x-ms-visibility": "internal"
+          },
+          {
+            "name": "queryRequest",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/QueryRequest"
+            }
+          }
+        ],
+        "produces": [
+          "application/json",
+          "text/event-stream"
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        },
+        "tags": [
+          "Agentic",
+          "McpStreamable"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "QueryRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/REPLACE_WITH_TENANT_ID/oauth2/v2.0/token",
+      "scopes": {
+        "https://api.powerplatform.com/copilotstudio-mcp/MCS.InvokeAsMCP offline_access": "Invoke the Copilot Studio agent as an MCP server"
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2-auth": [
+        "https://api.powerplatform.com/copilotstudio-mcp/MCS.InvokeAsMCP offline_access"
+      ]
+    }
+  ]
+}
+
